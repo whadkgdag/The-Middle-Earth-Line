@@ -1,0 +1,106 @@
+:root {
+  --bg: #0b1119;
+  --panel: rgba(15, 24, 34, .92);
+  --line: rgba(120, 160, 200, .16);
+  --gold: #d8b46a;
+  --text: #d7e2ee;
+  --dim: #7f93a8;
+  --green: #6cc07a;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; overflow: hidden; }
+body {
+  background: radial-gradient(circle at 50% 10%, #16263a 0%, #0a1017 60%, #06090d 100%);
+  color: var(--text);
+  font-family: "Microsoft YaHei", "PingFang SC", "Segoe UI", sans-serif;
+  user-select: none;
+}
+#stage { position: fixed; inset: 0; }
+#stage canvas { display: block; }
+
+#topbar {
+  position: fixed; top: 0; left: 0; right: 0; height: 68px;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 26px;
+  background: linear-gradient(180deg, rgba(9, 14, 20, .95), rgba(9, 14, 20, .55));
+  border-bottom: 1px solid var(--line);
+  backdrop-filter: blur(8px);
+}
+.brand h1 { font-size: 21px; letter-spacing: 4px; color: #f0e2c4; }
+.brand .sub { font-size: 11px; color: var(--dim); letter-spacing: 1.6px; }
+.stats { display: flex; align-items: center; gap: 14px; }
+.stat {
+  min-width: 74px; padding: 5px 12px; text-align: center;
+  border: 1px solid var(--line); border-radius: 8px;
+  background: rgba(255, 255, 255, .03);
+}
+.stat label { display: block; font-size: 10px; color: var(--dim); }
+.stat b { font-size: 15px; color: #e9f2fb; }
+
+#left, #right {
+  position: fixed; top: 84px; bottom: 44px;
+  width: 262px; display: flex; flex-direction: column; gap: 12px;
+  padding: 0 8px;
+  overflow-y: auto;
+}
+#left { left: 8px; }
+#right { right: 8px; }
+#left h2, .card h2 {
+  font-size: 13px; color: var(--gold); letter-spacing: 2px;
+  padding-bottom: 7px; margin-bottom: 8px; border-bottom: 1px solid var(--line);
+}
+.tip { font-size: 11.5px; color: var(--dim); line-height: 1.7; }
+
+#shop {
+  border: 1px solid var(--line); border-radius: 10px;
+  background: var(--panel); padding: 10px; display: flex; flex-direction: column; gap: 8px;
+}
+.unit {
+  display: flex; align-items: center; gap: 10px;
+  padding: 8px; border-radius: 8px; cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, .06);
+  background: rgba(255, 255, 255, .025);
+  transition: .18s;
+}
+.unit:hover { border-color: var(--gold); background: rgba(216, 180, 106, .1); }
+.unit .dot { width: 9px; height: 9px; border-radius: 50%; flex: none; }
+.unit .n { font-size: 13px; }
+.unit .c { margin-left: auto; font-size: 12px; color: var(--gold); }
+
+.card {
+  border: 1px solid var(--line); border-radius: 10px;
+  background: var(--panel); padding: 12px;
+}
+.empty { font-size: 12px; color: var(--dim); line-height: 1.7; }
+#detail .name { font-size: 16px; color: #f2dfb8; margin-bottom: 2px; }
+#detail .fac { font-size: 11.5px; color: var(--dim); margin-bottom: 10px; }
+.grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+.cell {
+  border: 1px solid var(--line); border-radius: 7px; padding: 5px;
+  text-align: center; background: rgba(255, 255, 255, .02);
+}
+.cell i { display: block; font-style: normal; font-size: 10px; color: var(--dim); }
+.cell b { font-size: 14px; }
+.skill { margin-top: 10px; font-size: 11.5px; line-height: 1.7; color: #b9c9d8; }
+.skill b { color: var(--gold); }
+
+.btn {
+  flex: 1; padding: 8px 10px; cursor: pointer;
+  border: 1px solid rgba(216, 180, 106, .45); border-radius: 8px;
+  background: rgba(216, 180, 106, .14); color: #f3e6c9;
+  font-family: inherit; font-size: 12.5px; transition: .16s;
+}
+.btn:hover { background: rgba(216, 180, 106, .28); }
+.btn.ghost { border-color: var(--line); background: rgba(255, 255, 255, .04); color: var(--text); }
+.btn.ghost:hover { background: rgba(255, 255, 255, .1); }
+.row { display: flex; gap: 8px; margin-bottom: 8px; }
+.stack { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+.stack li { font-size: 11.5px; color: #a9bccd; line-height: 1.6; padding-left: 12px; position: relative; }
+.stack li::before { content: "◆"; position: absolute; left: 0; color: var(--gold); font-size: 8px; top: 3px; }
+
+#hint {
+  position: fixed; left: 0; right: 0; bottom: 0; height: 34px; line-height: 34px;
+  text-align: center; font-size: 11.5px; color: var(--dim);
+  border-top: 1px solid var(--line);
+  background: rgba(8, 12, 17, .8);
+}

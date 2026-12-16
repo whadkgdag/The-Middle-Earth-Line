@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<title>棋子模型一览 · 中土战线</title>
+<style>
+  html,body{margin:0;height:100%;overflow:hidden;background:radial-gradient(circle at 50% 20%,#1a2a3d,#0a1017 70%);font-family:"Microsoft YaHei",sans-serif;color:#e8f1fa}
+  #stage{position:fixed;inset:0}
+  header{position:fixed;top:26px;left:0;right:0;text-align:center}
+  header h1{margin:0;font-size:22px;letter-spacing:6px;color:#f0e2c4}
+  header p{margin:8px 0 0;font-size:12px;letter-spacing:2px;color:#8ea3b8}
+  .tags{position:fixed;bottom:26px;left:0;right:0;display:flex;justify-content:center;gap:16px}
+  .tag{font-size:12px;padding:6px 14px;border:1px solid rgba(216,180,106,.4);border-radius:20px;color:#dfeaf5;background:rgba(216,180,106,.08)}
+</style>
+<script type="importmap">
+{ "imports": { "three": "./js/lib/three.module.js", "three/addons/": "./js/lib/" } }
+</script>
+</head>
+<body>
+<div id="stage"></div>
+<header>
+  <h1>棋子模型一览</h1>
+  <p>GLB 低模 · 基础贴图 · 待机动画</p>
+</header>
+<div class="tags">
+  <span class="tag">林语弓手 archer.glb</span>
+  <span class="tag">铁炉守备 guard.glb</span>
+  <span class="tag">灰袍游侠 ranger.glb</span>
+  <span class="tag">荒原兽人 orc.glb</span>
+</div>
+<script type="module" src="./js/preview.js"></script>
+</body>
+</html>

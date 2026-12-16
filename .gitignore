@@ -1,0 +1,11 @@
+# Python
+__pycache__/
+*.pyc
+# 编辑器
+.idea/
+.vscode/
+.venv/
+# 系统
+Thumbs.db
+.DS_Store
+desktop.ini
